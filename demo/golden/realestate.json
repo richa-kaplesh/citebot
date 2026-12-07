@@ -1,0 +1,19 @@
+{
+  "bot": "realestate",
+  "questions": [
+    {"question": "How many homes are there in the project?", "expected_filename": "palm-grove-brochure.md", "expected_page": 1},
+    {"question": "What is the carpet area of a 2 BHK?", "expected_filename": "palm-grove-brochure.md", "expected_page": 2},
+    {"question": "Do penthouses have a private terrace?", "expected_filename": "palm-grove-brochure.md", "expected_page": 2},
+    {"question": "How big is the swimming pool?", "expected_filename": "palm-grove-brochure.md", "expected_page": 3},
+    {"question": "Are there EV charging points?", "expected_filename": "palm-grove-brochure.md", "expected_page": 3},
+    {"question": "What is the price of a 2 BHK?", "expected_filename": "palm-grove-brochure.md", "expected_page": 4},
+    {"question": "What are the monthly maintenance charges?", "expected_filename": "palm-grove-brochure.md", "expected_page": 4},
+    {"question": "How much is the booking amount?", "expected_filename": "palm-grove-brochure.md", "expected_page": 5},
+    {"question": "When is possession for Tower C?", "expected_filename": "palm-grove-brochure.md", "expected_page": 5},
+    {"question": "How far is the nearest metro station?", "expected_filename": "palm-grove-brochure.md", "expected_page": 6},
+    {"question": "What are the site office timings?", "expected_filename": "palm-grove-brochure.md", "expected_page": 6},
+    {"question": "Do you have homes for sale in another city?", "should_refuse": true},
+    {"question": "What will property prices be in 10 years?", "should_refuse": true},
+    {"question": "How do I renew my passport?", "should_refuse": true}
+  ]
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CiteBot Admin</title>
+  <link rel="stylesheet" href="/static/admin/admin.css">
+</head>
+<body>
+  <!-- Login: bot id + admin key, kept in sessionStorage until logout -->
+  <main id="login-view" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <h1>CiteBot Admin</h1>
+      <p class="muted">Sign in with the bot ID and admin key you received when the bot was created.</p>
+      <label>Bot ID <input id="login-bot-id" required autocomplete="username" spellcheck="false"></label>
+      <label>Admin key <input id="login-admin-key" type="password" required autocomplete="current-password"></label>
+      <p id="login-error" class="error-text" role="alert" hidden></p>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="dot" id="brand-dot"></span><strong id="bot-name">Bot</strong></div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="documents" aria-selected="true">Documents</button>
+        <button role="tab" data-tab="branding" aria-selected="false">Branding</button>
+        <button role="tab" data-tab="embed" aria-selected="false">Embed</button>
+        <button role="tab" data-tab="stats" aria-selected="false">Stats</button>
+      </nav>
+      <button id="logout" class="link">Log out</button>
+    </header>
+
+    <main class="content">
+      <!-- Documents -->
+      <section id="tab-documents" role="tabpanel">
+        <h2>Documents</h2>
+        <p class="muted">The bot answers only from these files. PDF, TXT or MD, up to <span id="max-mb">20</span> MB each.</p>
+        <label id="dropzone" class="dropzone" tabindex="0">
+          <input id="file-input" type="file" multiple accept=".pdf,.txt,.md" hidden>
+          <strong>Drop files here</strong> or click to choose
+        </label>
+        <p id="upload-message" role="status"></p>
+        <table class="table">
+          <thead><tr><th>File</th><th>Status</th><th>Pages</th><th>Chunks</th><th>Added</th><th></th></tr></thead>
+          <tbody id="documents-body"></tbody>
+        </table>
+        <p id="documents-empty" class="muted" hidden>No documents yet. Upload one to get started.</p>
+      </section>
+
+      <!-- Branding -->
+      <section id="tab-branding" role="tabpanel" hidden>
+        <h2>Branding</h2>
+        <div class="split">
+          <form id="branding-form" class="card">
+            <label>Bot name <input name="name" maxlength="80" required></label>
+            <label>Brand color
+              <span class="color-row"><input name="brand_color" type="color"><code id="color-value"></code></span>
+            </label>
+            <label>Logo URL <input name="logo_url" type="url" placeholder="https://…/logo.png"></label>
+            <label>Welcome message <textarea name="welcome_message" rows="3" maxlength="500" required></textarea></label>
+            <label>Allowed websites <span class="muted">(one per line, e.g. https://example.com — leave empty to allow any site)</span>
+              <textarea name="allowed_origins" rows="3" spellcheck="false"></textarea>
+            </label>
+            <p id="branding-message" role="status"></p>
+            <button class="primary" type="submit">Save changes</button>
+          </form>
+          <div class="preview">
+            <p class="muted">Live preview (this is the real widget, talking to your bot)</p>
+            <div id="preview-frame" class="preview-frame"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Embed -->
+      <section id="tab-embed" role="tabpanel" hidden>
+        <h2>Add the chat to your website</h2>
+        <p>Paste this one line into your site, just before <code>&lt;/body&gt;</code>:</p>
+        <div class="snippet-row">
+          <pre id="embed-snippet" class="snippet"></pre>
+          <button id="copy-snippet" class="primary">Copy</button>
+        </div>
+        <p id="copy-message" role="status"></p>
+        <div class="howto">
+          <div class="card"><h3>WordPress</h3>
+            <p>Install a header/footer plugin (e.g. "WPCode"), add a new footer snippet, paste the line, and save.</p></div>
+          <div class="card"><h3>Wix / Squarespace</h3>
+            <p>Wix: Settings → Custom Code → Add Custom Code, place in "Body – end". Squarespace: Settings → Advanced → Code Injection → Footer.</p></div>
+          <div class="card"><h3>Plain HTML</h3>
+            <p>Paste the line just before <code>&lt;/body&gt;</code> in every page where the chat should appear.</p></div>
+        </div>
+        <p class="muted">If you set "Allowed websites" in Branding, add your site's address there, or the chat will refuse to answer on it.</p>
+      </section>
+
+      <!-- Stats -->
+      <section id="tab-stats" role="tabpanel" hidden>
+        <h2>Stats</h2>
+        <div class="stat-row">
+          <div class="card stat"><span id="stat-total" class="big">0</span><span class="muted">total chats</span></div>
+          <div class="card stat"><span id="stat-answered" class="big">0%</span><span class="muted">answered from your documents</span></div>
+        </div>
+        <h3>What your customers asked that your docs don't cover</h3>
+        <p class="muted">Add this information to your documents and the bot will start answering it.</p>
+        <ul id="unanswered-list" class="question-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="/widget.js"></script>
+  <script src="/static/admin/admin.js"></script>
+</body>
+</html>

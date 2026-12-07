@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CiteBot: a chatbot that answers from your documents</title>
+  <meta name="description" content="A website chatbot that answers only from your documents and shows its sources. No made-up facts.">
+  <link rel="stylesheet" href="/static/landing/landing.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="/">Cite<span>Bot</span></a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#demo">Live demo</a>
+        <a href="#pricing">Packages</a>
+        <a class="button small" href="#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Answers you can verify. No made-up facts.</p>
+        <h1>A chatbot that answers from <em>your</em> documents, and shows its sources.</h1>
+        <p class="lead">Upload your policies, brochures or menus. Paste one line into your website. Your visitors get instant answers, each with a link to the exact page it came from.</p>
+        <div class="hero-actions">
+          <a class="button" href="#demo">Try a live demo</a>
+          <a class="button ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Problem -->
+    <section class="section muted-bg">
+      <div class="container narrow center">
+        <h2>Generic chatbots make things up</h2>
+        <p class="lead">A bot that invents a refund policy, a price or an opening time costs you more than it saves. After one wrong answer, customers stop trusting it, and they stop trusting you.</p>
+        <div class="compare">
+          <div class="bad"><strong>Generic bot</strong><p>"Sure! We're open on Mondays until 10 pm." <span class="tag">invented</span></p></div>
+          <div class="good"><strong>CiteBot</strong><p>"We're closed on Mondays.<sup>1</sup>" <span class="source">📄 menu.md · p.1</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How it works -->
+    <section class="section" id="how">
+      <div class="container">
+        <h2 class="center">Live on your site in three steps</h2>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><h3>Upload</h3><p>Add your PDFs, text or Markdown files. They are processed in seconds.</p></div>
+          <div class="step"><span class="num">2</span><h3>Customize</h3><p>Set your name, logo, brand color and welcome message, with a live preview.</p></div>
+          <div class="step"><span class="num">3</span><h3>Paste one line</h3><p>Copy the snippet into WordPress, Wix, Squarespace or any HTML page. Done.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live demos -->
+    <section class="section muted-bg" id="demo">
+      <div class="container">
+        <h2 class="center">Try it yourself</h2>
+        <p class="center lead">Three demo bots for fictional businesses. Click a suggestion or ask your own question, and try one it shouldn't answer.</p>
+        <div class="demo-tabs" role="tablist" id="demo-tabs">
+          <button role="tab" data-demo="hr" aria-selected="true">HR policy</button>
+          <button role="tab" data-demo="realestate" aria-selected="false">Real estate</button>
+          <button role="tab" data-demo="restaurant" aria-selected="false">Restaurant</button>
+        </div>
+        <div class="demo">
+          <div class="demo-info">
+            <h3 id="demo-title">Northwind Labs HR</h3>
+            <p id="demo-description" class="muted"></p>
+            <p class="label">Try asking:</p>
+            <div id="demo-chips" class="chips"></div>
+            <p class="hint">The last suggestion is out of scope on purpose: watch the bot decline instead of guessing.</p>
+          </div>
+          <div class="demo-widget" id="demo-widget">
+            <p id="demo-unavailable" class="unavailable" hidden>
+              The live demos aren't running on this server yet.<br>
+              Run <code>python scripts/seed_demos.py</code> and set <code>DEMO_MODE=true</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Features -->
+    <section class="section">
+      <div class="container">
+        <h2 class="center">Built for trust</h2>
+        <div class="features">
+          <div class="feature"><h3>📄 Every answer cites its source</h3><p>Each claim links to the file and page it came from. Click a source to see the exact passage.</p></div>
+          <div class="feature"><h3>🛑 Says "I don't know"</h3><p>If the answer isn't in your documents, the bot says so and points people to you, instead of guessing.</p></div>
+          <div class="feature"><h3>🎨 Your brand</h3><p>Your colors, logo, name and welcome message. It looks like part of your site.</p></div>
+          <div class="feature"><h3>📊 Learn what customers want</h3><p>See the questions your documents don't cover yet, and fill the gaps.</p></div>
+          <div class="feature"><h3>🧩 Works on any website</h3><p>One script tag. Isolated styling, so it never clashes with your theme. Mobile friendly.</p></div>
+          <div class="feature"><h3>🔒 Locked to your site</h3><p>The bot only answers on the websites you allow, with built-in rate limiting.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Packages -->
+    <section class="section muted-bg" id="pricing">
+      <div class="container">
+        <h2 class="center">Packages</h2>
+        <div class="pricing">
+          <div class="plan">
+            <h3>Starter</h3><p class="price">₹— <span>/ $—</span></p>
+            <ul><li>1 chatbot</li><li>Up to 5 documents</li><li>Brand colors and logo</li><li>Email support</li></ul>
+            <a class="button ghost" href="#contact">Get started</a>
+          </div>
+          <div class="plan featured">
+            <span class="badge">Most popular</span>
+            <h3>Business</h3><p class="price">₹— <span>/ $—</span></p>
+            <ul><li>Up to 3 chatbots</li><li>Up to 50 documents</li><li>Monthly unanswered-questions report</li><li>Priority support</li></ul>
+            <a class="button" href="#contact">Get started</a>
+          </div>
+          <div class="plan">
+            <h3>Custom</h3><p class="price">Let's talk</p>
+            <ul><li>Unlimited bots and documents</li><li>Custom integrations</li><li>Hosting on your servers</li><li>Setup and training</li></ul>
+            <a class="button ghost" href="#contact">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact -->
+    <section class="section" id="contact">
+      <div class="container narrow center">
+        <h2>Want a chatbot that tells the truth?</h2>
+        <p class="lead">Send me your documents and I'll set up a free demo bot for your business.</p>
+        <a class="button" href="mailto:hello@example.com?subject=CiteBot%20demo">Email me</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>CiteBot · All demo businesses on this page are fictional.</p>
+    </div>
+  </footer>
+
+  <script src="/widget.js"></script>
+  <script>
+    // Live demos: load the demo bots' public keys, then mount the real widget inline per tab.
+    (function () {
+      var DESCRIPTIONS = {
+        hr: "An HR assistant for a fictional software company, answering from its employee handbook (a PDF).",
+        realestate: "A sales assistant for a fictional housing project, answering from its brochure.",
+        restaurant: "A front-desk assistant for a fictional restaurant, answering from its menu and FAQ."
+      };
+      var demos = null;
+      var current = null;
+      var tabs = document.querySelectorAll("#demo-tabs [role=tab]");
+
+      function show(slug) {
+        tabs.forEach(function (tab) { tab.setAttribute("aria-selected", String(tab.dataset.demo === slug)); });
+        var demo = demos[slug];
+        document.getElementById("demo-title").textContent = demo.name;
+        document.getElementById("demo-description").textContent = DESCRIPTIONS[slug] || "";
+        if (current) current.destroy();
+        current = window.CiteBot.mount({
+          botKey: demo.public_key,
+          container: document.getElementById("demo-widget"),
+          persist: false
+        });
+        var chips = document.getElementById("demo-chips");
+        chips.textContent = "";
+        demo.suggestions.forEach(function (question) {
+          var chip = document.createElement("button");
+          chip.className = "chip";
+          chip.textContent = question;
+          chip.addEventListener("click", function () { current.ask(question); });
+          chips.appendChild(chip);
+        });
+      }
+
+      fetch("/api/demo/keys")
+        .then(function (response) { if (!response.ok) throw new Error(); return response.json(); })
+        .then(function (data) {
+          demos = data;
+          tabs.forEach(function (tab) {
+            tab.addEventListener("click", function () { show(tab.dataset.demo); });
+          });
+          show("hr");
+        })
+        .catch(function () {
+          document.getElementById("demo-unavailable").hidden = false;
+          document.getElementById("demo-description").textContent = DESCRIPTIONS.hr;
+        });
+    })();
+  </script>
+</body>
+</html>

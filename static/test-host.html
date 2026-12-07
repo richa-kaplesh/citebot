@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widget test host (deliberately hostile CSS)</title>
+  <!--
+    Local test page for the widget. The CSS below is intentionally awful and
+    even reuses the widget's own class names (.panel, .bubble, .msg ...). If the
+    widget still looks normal, the Shadow DOM isolation works.
+
+    Open: http://localhost:8000/static/test-host.html?key=pk_...
+  -->
+  <style>
+    * { font-family: "Comic Sans MS", cursive !important; color: red !important;
+        box-sizing: content-box !important; letter-spacing: 2px !important; }
+    body { background: repeating-linear-gradient(45deg, #ffe, #ffe 20px, #eef 20px, #eef 40px); padding: 40px; }
+    div { padding: 30px !important; border: 3px dotted orange !important; }
+    button { background: lime !important; border: 5px dashed purple !important; border-radius: 0 !important; }
+    textarea, input { font-size: 40px !important; background: black !important; }
+    .panel, .bubble, .msg, .header, .messages { display: none !important; }
+    .user, .bot { transform: rotate(10deg) !important; }
+    sup { font-size: 50px !important; }
+    img { width: 300px !important; }
+  </style>
+</head>
+<body>
+  <h1>A client website with terrible CSS</h1>
+  <p>Every element on this page is restyled with <code>!important</code> rules, including class
+     names the widget itself uses. The chat bubble (bottom-right) should still look normal.</p>
+  <p>This page also hides every element with class <code>.panel</code>, <code>.bubble</code> or <code>.msg</code>:
+     the widget uses those class names inside its Shadow DOM and is not affected.</p>
+
+  <script>
+    // Read the bot key from ?key=... so this page works with any bot.
+    var key = new URLSearchParams(location.search).get("key");
+    if (!key) {
+      document.body.insertAdjacentHTML("beforeend",
+        "<p><strong>Add ?key=pk_... to the URL to load a bot.</strong></p>");
+    } else {
+      var script = document.createElement("script");
+      script.src = "/widget.js";
+      script.setAttribute("data-bot-key", key);
+      document.body.appendChild(script);
+    }
+  </script>
+</body>
+</html>

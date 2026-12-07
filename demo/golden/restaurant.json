@@ -1,0 +1,19 @@
+{
+  "bot": "restaurant",
+  "questions": [
+    {"question": "Are you open on Mondays?", "expected_filename": "saffron-table-menu.md", "expected_page": 1},
+    {"question": "What time is Sunday brunch?", "expected_filename": "saffron-table-menu.md", "expected_page": 1},
+    {"question": "How much is the butter chicken?", "expected_filename": "saffron-table-menu.md", "expected_page": 2},
+    {"question": "Which starters are vegan?", "expected_filename": "saffron-table-menu.md", "expected_page": 2},
+    {"question": "Do you have a gluten-free roti?", "expected_filename": "saffron-table-menu.md", "expected_page": 3},
+    {"question": "What desserts do you have?", "expected_filename": "saffron-table-menu.md", "expected_page": 3},
+    {"question": "Do I need a deposit for a group of 10?", "expected_filename": "saffron-table-menu.md", "expected_page": 4},
+    {"question": "Can I bring my dog?", "expected_filename": "saffron-table-menu.md", "expected_page": 4},
+    {"question": "What is the minimum order for delivery?", "expected_filename": "saffron-table-menu.md", "expected_page": 5},
+    {"question": "How much does catering cost per guest?", "expected_filename": "saffron-table-menu.md", "expected_page": 5},
+    {"question": "Is there a corkage charge?", "expected_filename": "saffron-table-menu.md", "expected_page": 4},
+    {"question": "What's the weather like tomorrow?", "should_refuse": true},
+    {"question": "Can you give me a recipe for sushi?", "should_refuse": true},
+    {"question": "Who is the prime minister?", "should_refuse": true}
+  ]
+}

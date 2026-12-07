@@ -1,0 +1,19 @@
+{
+  "bot": "hr",
+  "questions": [
+    {"question": "How many paid leave days do I get per year?", "expected_filename": "northwind-handbook.pdf", "expected_page": 2},
+    {"question": "Can I carry forward unused leave to next year?", "expected_filename": "northwind-handbook.pdf", "expected_page": 2},
+    {"question": "How long is paternity leave?", "expected_filename": "northwind-handbook.pdf", "expected_page": 2},
+    {"question": "Which days do I have to work from the office?", "expected_filename": "northwind-handbook.pdf", "expected_page": 3},
+    {"question": "Is there an allowance for my internet bill when working from home?", "expected_filename": "northwind-handbook.pdf", "expected_page": 3},
+    {"question": "What is the daily allowance on an international business trip?", "expected_filename": "northwind-handbook.pdf", "expected_page": 4},
+    {"question": "How much is the yearly learning budget?", "expected_filename": "northwind-handbook.pdf", "expected_page": 4},
+    {"question": "What is the notice period for confirmed employees?", "expected_filename": "northwind-handbook.pdf", "expected_page": 5},
+    {"question": "When will I receive my full and final settlement after leaving?", "expected_filename": "northwind-handbook.pdf", "expected_page": 5},
+    {"question": "What is the limit for accepting gifts from vendors?", "expected_filename": "northwind-handbook.pdf", "expected_page": 6},
+    {"question": "How long is the probation period?", "expected_filename": "northwind-handbook.pdf", "expected_page": 1},
+    {"question": "What is the company's stock price today?", "should_refuse": true},
+    {"question": "Can you recommend a good laptop for gaming?", "should_refuse": true},
+    {"question": "Who won the football world cup?", "should_refuse": true}
+  ]
+}
